@@ -1,5 +1,6 @@
 {
   "globalEnabled": true,
+  "maintenance": false,
   "projects": {
     "calc": true,
     "names": true,

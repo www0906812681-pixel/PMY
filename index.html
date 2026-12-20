@@ -95,4 +95,313 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
 .modal-head h3{margin:0;font-size:21px}
 .close{width:35px;height:35px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:20px}
-.field{display:grid;gap:6px
+.field{display:grid;gap:6px;margin:13px 0}
+.field label{font-size:13px;color:var(--muted);font-weight:650}
+.field input,.field select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}
+.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b6be522}
+.result{margin-top:15px;padding:15px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);min-height:54px}
+.result strong{color:var(--green)}
+.calc-display{width:100%;padding:16px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:25px;text-align:left;direction:ltr;margin-bottom:12px}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.calc-grid button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:13px 5px;border-radius:11px;font-weight:750}
+.calc-grid button.op{color:var(--purple)}
+.calc-grid button.equal{background:linear-gradient(110deg,#8a5ce2,#b36be2);color:white}
+.calc-grid button:active{transform:scale(.97)}
+.name-list{display:grid;gap:8px;margin-top:12px}
+.name-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);direction:ltr}
+.name-item button{border:0;background:transparent;color:var(--purple);font-weight:700}
+.note{color:var(--muted);font-size:12px;margin-top:9px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--panel2);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:80;transition:.2s;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.maintenance{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}
+.maintenance.show{display:flex}
+.gears{position:relative;width:150px;height:115px;direction:ltr}
+.gear{position:absolute;line-height:1}
+.gear.big{font-size:84px;left:0;top:0;color:var(--purple);animation:gearSpin 6s linear infinite}
+.gear.small{font-size:58px;left:80px;top:48px;color:var(--pink);animation:gearSpin 4s linear infinite reverse}
+@keyframes gearSpin{to{transform:rotate(360deg)}}
+.maintenance h2{font-size:clamp(30px,6vw,44px);margin:0}
+.maintenance p{color:var(--muted);margin:0;max-width:420px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding:54px 0 35px;gap:12px;text-align:center}
+ .hero p{margin-inline:auto}.hero-buttons{justify-content:center}.visual{min-height:350px}
+ .about{grid-template-columns:1fr}
+ .navlinks{display:none;position:absolute;top:76px;right:0;left:0;padding:17px 22px;background:var(--panel);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:13px}
+ .navlinks.show{display:flex}.menu-btn{display:block}
+}
+@media(max-width:570px){
+ .wrap{width:min(100% - 28px,1120px)}
+ .projects{grid-template-columns:1fr}.section{padding:48px 0}
+ .desk{transform:scale(.88);transform-origin:center}
+ .visual{min-height:315px;overflow:hidden}
+ .nav{height:68px}.navlinks{top:68px}
+ .brand{font-size:14px}.brand-mark{width:38px;height:38px}
+ .hero{min-height:0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home"><span class="brand-mark">MS</span><span>Mohammed’s Lab<small>PERSONAL DIGITAL LAB</small></span></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home" data-i18n="home">الرئيسية</a>
+   <a href="#projects" data-i18n="projects">مشاريعي</a>
+   <a href="#about" data-i18n="about">عن المختبر</a>
+  </nav>
+  <div class="actions">
+   <button class="icon-btn" id="langBtn" aria-label="Change language">EN</button>
+   <button class="icon-btn" id="themeBtn" aria-label="Change theme">☼</button>
+   <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="wrap hero" id="home">
+ <div>
+  <span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">مساحة للأفكار والتجارب البرمجية</span></span>
+  <h1><span data-i18n="welcome">مرحباً بك في</span><br><span class="gradient">Mohammed’s Lab</span></h1>
+  <p data-i18n="intro">مختبري البرمجي الشخصي؛ مساحة أشارك فيها مشاريعي وأحوّل الأفكار الصغيرة إلى أدوات تفاعلية يمكن للجميع تجربتها.</p>
+  <div class="hero-buttons">
+   <a class="btn primary" href="#projects"><span data-i18n="explore">استكشف المشاريع</span> <span>↙</span></a>
+   <a class="btn secondary" href="#about" data-i18n="more">اعرف عن المختبر</a>
+  </div>
+ </div>
+ <div class="visual" aria-label="Illustration of a programming desk">
+  <div class="glow"></div>
+  <div class="desk">
+   <div class="board" data-i18n="board">الاستمرارية<br>تصنع النجاح</div>
+   <div class="trophy">🏆 <b>100%</b><span data-i18n="persist">الاستمرار</span></div>
+   <div class="laptop">
+    <div class="screenbar"><i></i><i></i><i></i></div>
+    <div class="screencontent">
+     <div><span class="code-purple">const</span> lab = <span class="code-green">"Mohammed's Lab"</span>;</div>
+     <div><span class="code-purple">function</span> <span class="code-pink">create</span>() {</div>
+     <div>&nbsp;&nbsp;learn();</div><div>&nbsp;&nbsp;build();</div>
+     <div>&nbsp;&nbsp;<span class="code-purple">return</span> <span class="code-green">"Keep going"</span>;</div><div>}</div>
+     <br><div style="color:#8ee6c0">● Python &nbsp; ● HTML &nbsp; ● JavaScript</div>
+    </div>
+   </div>
+   <div class="base"></div><div class="cup">MS</div>
+   <div class="tech-float">Python&nbsp; · &nbsp;HTML&nbsp; · &nbsp;CSS&nbsp; · &nbsp;JS</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="projects">
+ <div class="wrap">
+  <div class="section-head"><span class="kicker" data-i18n="featured">مختارة بعناية</span><h2 data-i18n="projectTitle">مشاريعي المميزة</h2><p data-i18n="projectSub">أدوات بسيطة، أفكار عملية، وتجارب قابلة للاستخدام.</p></div>
+  <div class="projects loading" id="projectsGrid">
+   <article class="project" data-project="calc">
+    <div class="project-top"><span class="project-icon">＋</span><span class="status" data-i18n="ready">متاح للتجربة</span></div>
+    <h3 data-i18n="calcTitle">آلة حاسبة</h3><p data-i18n="calcDesc">آلة حاسبة بسيطة للعمليات الحسابية اليومية بواجهة سهلة.</p>
+    <button class="btn secondary" data-open="calc" data-i18n="try">جرّب المشروع ←</button>
+   </article>
+   <article class="project" data-project="names">
+    <div class="project-top"><span class="project-icon">✦</span><span class="status" data-i18n="ready">متاح للتجربة</span></div>
+    <h3 data-i18n="nameTitle">مولّد أسماء قنوات يوتيوب</h3><p data-i18n="nameDesc">اكتب مجال قناتك أو كلمة تعبّر عنها واحصل على أفكار أسماء جديدة.</p>
+    <button class="btn secondary" data-open="names" data-i18n="try">جرّب المشروع ←</button>
+   </article>
+   <article class="project" data-project="paint">
+    <div class="project-top"><span class="project-icon">▦</span><span class="status" data-i18n="ready">متاح للتجربة</span></div>
+    <h3 data-i18n="paintTitle">حاسبة تكلفة طلاء الغرف</h3><p data-i18n="paintDesc">احسب مساحة الأرضية والتكلفة التقديرية بناءً على أبعاد الغرفة وسعر المتر.</p>
+    <button class="btn secondary" data-open="paint" data-i18n="try">جرّب المشروع ←</button>
+   </article>
+   <article class="project disabled" data-project="games">
+    <div class="project-top"><span class="project-icon">🎮</span><span class="status pending" data-i18n="soon">قيد التجهيز</span></div>
+    <h3 data-i18n="gamesTitle">منطقة الألعاب</h3><p data-i18n="gamesDesc">مساحة لألعاب وتحديات تفاعلية ستضاف قريباً إلى المختبر.</p>
+    <button class="btn secondary" disabled data-i18n="coming">قريباً</button>
+   </article>
+  </div>
+  <p class="all-off" id="allOff" hidden data-i18n="allOff">المشاريع غير متاحة حالياً.</p>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="wrap about">
+  <div class="about-card"><span class="kicker" data-i18n="aboutKicker">الفكرة وراء المختبر</span><h2 data-i18n="aboutTitle">التعلّم بالتجربة</h2><p data-i18n="aboutText">Mohammed’s Lab مساحة شخصية لتوثيق رحلة التعلّم في البرمجة، وتجربة الأفكار، وبناء أدوات صغيرة مفيدة. كل مشروع هنا خطوة جديدة نحو فكرة أكبر.</p></div>
+  <div class="quote" data-i18n="quote">«الاستمرارية تصنع النجاح»</div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap" data-i18n="footer">جميع الحقوق محفوظة © 2026 Mohammed’s Lab</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <div class="modal-head"><h3 id="modalTitle">المشروع</h3><button class="close" id="closeModal" aria-label="Close">×</button></div>
+  <div id="modalContent"></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="maintenance" id="maintenance" role="alert">
+ <div class="gears" aria-hidden="true"><span class="gear big">&#9881;&#xFE0E;</span><span class="gear small">&#9881;&#xFE0E;</span></div>
+ <h2>جمعة مباركة</h2>
+ <p>الموقع في وضع الصيانة حالياً، نرجع ليكم قريباً بإذن الله.</p>
+</div>
+
+<script>
+const translations={
+ ar:{
+  home:"الرئيسية",projects:"مشاريعي",about:"عن المختبر",eyebrow:"مساحة للأفكار والتجارب البرمجية",welcome:"مرحباً بك في",
+  intro:"مختبري البرمجي الشخصي؛ مساحة أشارك فيها مشاريعي وأحوّل الأفكار الصغيرة إلى أدوات تفاعلية يمكن للجميع تجربتها.",
+  explore:"استكشف المشاريع",more:"اعرف عن المختبر",board:"الاستمرارية<br>تصنع النجاح",persist:"الاستمرار",
+  featured:"مختارة بعناية",projectTitle:"مشاريعي المميزة",projectSub:"أدوات بسيطة، أفكار عملية، وتجارب قابلة للاستخدام.",
+  ready:"متاح للتجربة",try:"جرّب المشروع ←",calcTitle:"آلة حاسبة",calcDesc:"آلة حاسبة بسيطة للعمليات الحسابية اليومية بواجهة سهلة.",
+  nameTitle:"مولّد أسماء قنوات يوتيوب",nameDesc:"اكتب مجال قناتك أو كلمة تعبّر عنها واحصل على أفكار أسماء جديدة.",
+  paintTitle:"حاسبة تكلفة طلاء الغرف",paintDesc:"احسب مساحة الأرضية والتكلفة التقديرية بناءً على أبعاد الغرفة وسعر المتر.",
+  soon:"قيد التجهيز",gamesTitle:"منطقة الألعاب",gamesDesc:"مساحة لألعاب وتحديات تفاعلية ستضاف قريباً إلى المختبر.",coming:"قريباً",
+  allOff:"المشاريع غير متاحة حالياً.",
+  aboutKicker:"الفكرة وراء المختبر",aboutTitle:"التعلّم بالتجربة",aboutText:"Mohammed’s Lab مساحة شخصية لتوثيق رحلة التعلّم في البرمجة، وتجربة الأفكار، وبناء أدوات صغيرة مفيدة. كل مشروع هنا خطوة جديدة نحو فكرة أكبر.",
+  quote:"«الاستمرارية تصنع النجاح»",footer:"جميع الحقوق محفوظة © 2026 Mohammed’s Lab",
+  mCalc:"الآلة الحاسبة",mNames:"مولّد أسماء القنوات",mPaint:"حاسبة تكلفة الطلاء",
+  clear:"مسح",equals:"=",topic:"اكتب كلمة أو مجال القناة",generate:"ولّد أسماء",copy:"نسخ",
+  price:"سعر المتر الواحد",length:"طول الغرفة بالمتر",width:"عرض الغرفة بالمتر",currency:"العملة",sdg:"جنيه سوداني",usd:"دولار",
+  calculate:"احسب التكلفة",area:"المساحة",total:"التكلفة الإجمالية",floorNote:"تنبيه: الطول × العرض يحسب مساحة الأرضية فقط، وليس مساحة الجدران.",
+  invalid:"يرجى إدخال أرقام صحيحة أكبر من صفر.",copied:"تم نسخ الاسم",copyFail:"تعذر النسخ؛ حدّد الاسم وانسخه يدوياً.",
+  noNames:"اكتب كلمة أو مجالاً أولاً.",calcError:"عملية حسابية غير صحيحة.",empty:"ابدأ بإدخال العملية."
+ },
+ en:{
+  home:"Home",projects:"Projects",about:"About",eyebrow:"A space for ideas and coding experiments",welcome:"Welcome to",
+  intro:"My personal coding lab: a place to share projects and turn small ideas into interactive tools anyone can try.",
+  explore:"Explore projects",more:"About the lab",board:"Consistency<br>creates success",persist:"Keep going",
+  featured:"HAND-PICKED",projectTitle:"Featured Projects",projectSub:"Simple tools, practical ideas, and useful experiments.",
+  ready:"Ready to try",try:"Try project →",calcTitle:"Calculator",calcDesc:"A simple calculator for everyday arithmetic.",
+  nameTitle:"YouTube Name Generator",nameDesc:"Enter your channel topic or a keyword and get fresh name ideas.",
+  paintTitle:"Room Painting Cost Calculator",paintDesc:"Estimate floor area and cost using room dimensions and the price per square metre.",
+  soon:"In progress",gamesTitle:"Game Zone",gamesDesc:"A space for interactive games and challenges coming soon.",coming:"Coming soon",
+  allOff:"Projects are currently unavailable.",
+  aboutKicker:"THE IDEA",aboutTitle:"Learning by building",aboutText:"Mohammed’s Lab is a personal space to document a coding journey, experiment with ideas, and build useful small tools. Every project is another step toward a bigger idea.",
+  quote:"“Consistency creates success”",footer:"All rights reserved © 2026 Mohammed’s Lab",
+  mCalc:"Calculator",mNames:"YouTube Name Generator",mPaint:"Painting Cost Calculator",
+  clear:"Clear",equals:"=",topic:"Enter a channel topic or keyword",generate:"Generate names",copy:"Copy",
+  price:"Price per square metre",length:"Room length (metres)",width:"Room width (metres)",currency:"Currency",sdg:"Sudanese pound",usd:"US dollar",
+  calculate:"Calculate cost",area:"Area",total:"Total cost",floorNote:"Note: length × width calculates floor area only, not wall area.",
+  invalid:"Please enter valid numbers greater than zero.",copied:"Name copied",copyFail:"Could not copy; select and copy the name manually.",
+  noNames:"Enter a topic first.",calcError:"Invalid calculation.",empty:"Enter a calculation to begin."
+ }
+};
+let lang="ar", theme="dark", currentExpression="";
+const $=id=>document.getElementById(id);
+function t(key){return translations[lang][key]||key}
+function applyLanguage(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});
+ $("langBtn").textContent=lang==="ar"?"EN":"عربي";
+}
+$("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLanguage();});
+$("themeBtn").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme==="light"?"light":"";$("themeBtn").textContent=theme==="dark"?"☼":"☾";});
+$("menuBtn").addEventListener("click",()=>$("navlinks").classList.toggle("show"));
+document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("show")));
+
+function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2100)}
+function openModal(type){
+ const titles={calc:"mCalc",names:"mNames",paint:"mPaint"};$("modalTitle").textContent=t(titles[type]);
+ const content=$("modalContent");
+ if(type==="calc"){
+  currentExpression="";
+  content.innerHTML=`<input class="calc-display" id="calcDisplay" value="" placeholder="${t("empty")}" readonly aria-label="Calculator display"><div class="calc-grid">
+  ${["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","C","+","(",")","⌫","="].map(x=>`<button class="${["÷","×","−","+","="].includes(x)?"op ":""}${x==="="?"equal":""}" data-key="${x}">${x}</button>`).join("")}
+  </div>`;
+  content.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>calcKey(b.dataset.key)));
+ }
+ if(type==="names"){
+  content.innerHTML=`<div class="field"><label for="topicInput">${t("topic")}</label><input id="topicInput" maxlength="50" placeholder="${lang==="ar"?"مثلاً: التقنية أو الألعاب":"e.g. tech or gaming"}"></div><button class="btn primary" id="generateNames">${t("generate")}</button><div id="nameResults" class="name-list"></div>`;
+  $("generateNames").addEventListener("click",generateNames);
+  $("topicInput").addEventListener("keydown",e=>{if(e.key==="Enter")generateNames()});
+ }
+ if(type==="paint"){
+  content.innerHTML=`<div class="field"><label for="paintPrice">${t("price")}</label><input id="paintPrice" type="number" min="0" step="any" placeholder="0"></div>
+  <div class="field"><label for="paintLength">${t("length")}</label><input id="paintLength" type="number" min="0" step="any" placeholder="0"></div>
+  <div class="field"><label for="paintWidth">${t("width")}</label><input id="paintWidth" type="number" min="0" step="any" placeholder="0"></div>
+  <div class="field"><label for="paintCurrency">${t("currency")}</label><select id="paintCurrency"><option value="SDG">${t("sdg")}</option><option value="USD">${t("usd")}</option></select></div>
+  <button class="btn primary" id="calculatePaint">${t("calculate")}</button><div class="result" id="paintResult" aria-live="polite"></div><p class="note">${t("floorNote")}</p>`;
+  $("calculatePaint").addEventListener("click",calculatePaint);
+ }
+ $("modal").classList.add("open");
+}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.open)));
+function closeModal(){$("modal").classList.remove("open")}
+$("closeModal").addEventListener("click",closeModal);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+function calcKey(key){
+ const display=$("calcDisplay");if(!display)return;
+ if(key==="C")currentExpression="";
+ else if(key==="⌫")currentExpression=currentExpression.slice(0,-1);
+ else if(key==="="){
+  const result=safeCalculate(currentExpression);
+  if(result===null){showToast(t("calcError"));return}
+  currentExpression=String(Number(result.toPrecision(11)));
+ }else{
+  const mapped={"÷":"/","×":"*","−":"-"};currentExpression+=(mapped[key]||key);
+ }
+ display.value=currentExpression;
+}
+function safeCalculate(expression){
+ if(!expression||!/^[0-9+\-*/().\s]+$/.test(expression))return null;
+ const tokens=expression.match(/\d+(?:\.\d+)?|[()+\-*/]/g);
+ if(!tokens||tokens.join("")!==expression.replace(/\s/g,""))return null;
+ let pos=0;
+ function primary(){
+  const token=tokens[pos++];
+  if(token==="("){const value=addSub();if(tokens[pos++]!==")")throw Error();return value}
+  if(token==="-"||token==="+"){const v=primary();return token==="-"?-v:v}
+  if(!/^\d/.test(token||""))throw Error();
+  return Number(token);
+ }
+ function mulDiv(){let v=primary();while(tokens[pos]==="*"||tokens[pos]==="/"){const op=tokens[pos++],r=primary();if(op==="/"&&r===0)throw Error();v=op==="*"?v*r:v/r}return v}
+ function addSub(){let v=mulDiv();while(tokens[pos]==="+"||tokens[pos]==="-"){const op=tokens[pos++],r=mulDiv();v=op==="+"?v+r:v-r}return v}
+ try{const result=addSub();if(pos!==tokens.length||!Number.isFinite(result))return null;return result}catch{return null}
+}
+function generateNames(){
+ const topic=$("topicInput").value.trim();if(!topic){showToast(t("noNames"));return}
+ const prefixes=lang==="ar"?["عالم","بوابة","نبض","مساحة","كوكب","فكرة","مجرة","ركن"]:["Nova","Pixel","Nexa","Bright","Echo","Orbit","Spark","Next"];
+ const suffixes=lang==="ar"?["الإبداع","تيك","بلاس","زون","المعرفة","ديجيتال","ستوديو","لاب"]:["Lab","Hub","Zone","Studio","Verse","Works","Point","Space"];
+ const names=new Set();
+ while(names.size<8){const p=prefixes[Math.floor(Math.random()*prefixes.length)],s=suffixes[Math.floor(Math.random()*suffixes.length)];names.add(lang==="ar"?`${p} ${topic} ${s}`:`${p} ${topic} ${s}`)}
+ $("nameResults").innerHTML="";
+ names.forEach(name=>{const row=document.createElement("div");row.className="name-item";const span=document.createElement("span");span.textContent=name;const btn=document.createElement("button");btn.textContent=t("copy");btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(name);showToast(t("copied"))}catch{showToast(t("copyFail"))}});row.append(span,btn);$("nameResults").append(row)});
+}
+function calculatePaint(){
+ const price=Number($("paintPrice").value),length=Number($("paintLength").value),width=Number($("paintWidth").value);
+ if(![price,length,width].every(v=>Number.isFinite(v)&&v>0)){$("paintResult").textContent=t("invalid");return}
+ const area=length*width,total=area*price,currency=$("paintCurrency").value;
+ const formatter=new Intl.NumberFormat(lang==="ar"?"ar":"en",{maximumFractionDigits:2});
+ const unit=currency==="SDG"?t("sdg"):t("usd");
+ $("paintResult").innerHTML=`${t("area")}: <strong>${formatter.format(area)} m²</strong><br>${t("total")}: <strong>${formatter.format(total)} ${unit}</strong>`;
+}
+
+/* ===== التحكم في ظهور المشاريع من settings.json ===== */
+async function loadSettings(){
+ const grid=$("projectsGrid");
+ try{
+  const r=await fetch("https://api.github.com/repos/www0906812681-pixel/PMY/contents/settings.json?t="+Date.now(),{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"});
+  if(!r.ok)throw new Error("settings not found");
+  const s=await r.json();
+  if(s.maintenance===true){$("maintenance").classList.add("show");document.body.style.overflow="hidden"}
+  const globalOn=s.globalEnabled!==false;
+  const projects=s.projects||{};
+  let visible=0;
+  document.querySelectorAll(".project[data-project]").forEach(card=>{
+   const on=globalOn&&projects[card.dataset.project]===true;
+   card.hidden=!on;
+   if(on)visible++;
+  });
+  $("allOff").hidden=visible>0;
+ }catch(e){
+  /* لو فشل التحميل نترك كل المشاريع ظاهرة كما هي */
+ }
+ grid.classList.remove("loading");
+}
+
+applyLanguage();
+loadSettings();
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2cd9815f8e7642dc98b579c104c08202"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

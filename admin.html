@@ -43,6 +43,7 @@
       <span class="name"><b>تفعيل الموقع (عام)</b></span>
       <div class="sw" id="sw_global"></div>
     </div>
+    <div class="row"><span class="name">🛠️ وضع الصيانة</span><div class="sw" id="sw_maintenance"></div></div>
     <div class="row"><span class="name">🧮 الآلة الحاسبة</span><div class="sw" id="sw_calc"></div></div>
     <div class="row"><span class="name">🎬 مولد الأسماء</span><div class="sw" id="sw_names"></div></div>
     <div class="row"><span class="name">🎨 حاسبة الطلاء</span><div class="sw" id="sw_paint"></div></div>
@@ -62,7 +63,7 @@ const API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" 
 
 let token = "";
 let sha = "";
-let settings = { globalEnabled: true, projects: { calc:true, names:true, paint:true, games:false } };
+let settings = { globalEnabled: true, maintenance: false, projects: { calc:true, names:true, paint:true, games:false } };
 
 const $ = (id) => document.getElementById(id);
 const msg = (t, ok) => { $("msg").textContent = t; $("msg").style.color = ok ? "#2ea043" : "#ff6b6b"; };
@@ -73,6 +74,7 @@ function headers() {
 
 function render() {
   $("sw_global").classList.toggle("on", settings.globalEnabled);
+  $("sw_maintenance").classList.toggle("on", settings.maintenance);
   ["calc","names","paint","games"].forEach(function(k) {
     $("sw_" + k).classList.toggle("on", !!settings.projects[k]);
   });
@@ -99,6 +101,7 @@ async function load() {
   sha = data.sha;
   const parsed = JSON.parse(decode(data.content));
   settings.globalEnabled = parsed.globalEnabled !== false;
+  settings.maintenance = parsed.maintenance === true;
   ["calc","names","paint","games"].forEach(function(k) {
     if (parsed.projects && typeof parsed.projects[k] === "boolean") settings.projects[k] = parsed.projects[k];
   });
@@ -152,6 +155,7 @@ function logout() {
 }
 
 $("sw_global").onclick = function() { settings.globalEnabled = !settings.globalEnabled; render(); };
+$("sw_maintenance").onclick = function() { settings.maintenance = !settings.maintenance; render(); };
 ["calc","names","paint","games"].forEach(function(k) {
   $("sw_" + k).onclick = function() { settings.projects[k] = !settings.projects[k]; render(); };
 });
